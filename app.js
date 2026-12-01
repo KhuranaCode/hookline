@@ -134,11 +134,11 @@
       topic: $('topic').value.trim(), vibe, artist: $('artist').value.trim(), lang: $('lang').value
     };
     if (!input.topic) return;
-    const btn = $('go'); btn.disabled = true; btn.querySelector('.spin').hidden = false; btn.querySelector('.label').textContent = 'Writing...';
+    const btn = $('go'); btn.disabled = true; btn.querySelector('.eq').hidden = false; btn.querySelector('.label').textContent = 'Writing...';
     $('err').hidden = true;
     try { const res = await generate(input); render(res); pushHist(input, res); }
     catch (e) { $('err').textContent = e.message || 'Something went wrong.'; $('err').hidden = false; }
-    finally { btn.disabled = false; btn.querySelector('.spin').hidden = true; btn.querySelector('.label').textContent = 'Generate ideas'; }
+    finally { btn.disabled = false; btn.querySelector('.eq').hidden = true; btn.querySelector('.label').textContent = 'Generate ideas'; }
   }
   $('form').addEventListener('submit', (e) => { e.preventDefault(); run(); });
   $('again').onclick = run;
@@ -158,4 +158,15 @@
   });
   const tag = () => { $('engineTag').textContent = 'Engine: ' + engineName(load(LS.engine, 'server')); };
   tag(); drawHist();
+})();
+
+// date + local time in the ticker
+(() => {
+  const d = document.getElementById('today'), c = document.getElementById('clock');
+  const tick = () => {
+    const n = new Date();
+    d.textContent = n.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+    c.textContent = 'LOCAL ' + n.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  };
+  tick(); setInterval(tick, 20000);
 })();
