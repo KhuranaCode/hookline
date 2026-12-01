@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hookline | YouTube idea machine for songs and films</title>
+<meta name="description" content="Type a song or film topic. Get YouTube titles, a description and hashtags in seconds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top">
+  <div class="brand"><span class="logo">H</span> Hookline</div>
+  <button class="ghost" id="settingsBtn" type="button">Engine settings</button>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">Idea machine for The Moon Devs studio</p>
+    <h1>Your release deserves a <em>title people click.</em></h1>
+    <p class="sub">Drop in a song or short film topic. Hookline writes the YouTube titles, description and hashtags.</p>
+  </section>
+
+  <form class="panel" id="form" autocomplete="off">
+    <div class="seg" role="radiogroup" aria-label="Release type">
+      <label><input type="radio" name="kind" value="song" checked><span>Song</span></label>
+      <label><input type="radio" name="kind" value="film"><span>Short film</span></label>
+    </div>
+    <label class="field">
+      <span>Topic</span>
+      <textarea id="topic" rows="3" maxlength="400" placeholder="e.g. Late night drive, a lo-fi song about missing home" required></textarea>
+    </label>
+    <div class="row">
+      <div class="field">
+        <span>Vibe</span>
+        <div class="chips" id="vibes" role="radiogroup" aria-label="Vibe"></div>
+      </div>
+    </div>
+    <div class="row two">
+      <label class="field"><span>Artist or studio <small>(optional)</small></span><input id="artist" maxlength="60" placeholder="e.g. Moon Devs Studio"></label>
+      <label class="field"><span>Language</span>
+        <select id="lang"><option>English</option><option>Hinglish</option><option>Hindi</option><option>Punjabi</option></select>
+      </label>
+    </div>
+    <div class="actions">
+      <button class="primary" id="go" type="submit"><span class="label">Generate ideas</span><span class="spin" hidden></span></button>
+      <span class="engine" id="engineTag"></span>
+    </div>
+    <p class="err" id="err" role="alert" hidden></p>
+  </form>
+
+  <section id="results" class="results" hidden aria-live="polite">
+    <div class="block">
+      <div class="bhead"><h2>Titles</h2><button class="ghost sm" data-copy="titles" type="button">Copy all</button></div>
+      <ol id="titles" class="titles"></ol>
+    </div>
+    <div class="block">
+      <div class="bhead"><h2>Description</h2><button class="ghost sm" data-copy="desc" type="button">Copy</button></div>
+      <pre id="desc" class="desc"></pre>
+    </div>
+    <div class="block">
+      <div class="bhead"><h2>Hashtags</h2><button class="ghost sm" data-copy="tags" type="button">Copy all</button></div>
+      <div id="tags" class="tags"></div>
+    </div>
+    <div class="foot-actions">
+      <button class="ghost" id="again" type="button">Regenerate</button>
+      <button class="ghost" id="copyEverything" type="button">Copy everything</button>
+    </div>
+  </section>
+
+  <section class="history" id="historyWrap" hidden>
+    <h3>Recent</h3>
+    <div id="history" class="hist"></div>
+  </section>
+</main>
+
+<footer>Built with AI coding tools for The Moon Devs build task. <a href="https://github.com/KhuranaCode/hookline" target="_blank" rel="noopener">Source</a></footer>
+
+<dialog id="settings">
+  <form method="dialog" id="settingsForm">
+    <h2>Engine settings</h2>
+    <p class="muted">Pick which AI writes the ideas. Keys stay in this browser only.</p>
+    <label class="field"><span>Engine</span>
+      <select id="engine">
+        <option value="server">Hookline AI (default)</option>
+        <option value="gemini">Gemini with my own key</option>
+        <option value="offline">Offline templates</option>
+      </select>
+    </label>
+    <label class="field" id="keyField" hidden><span>Gemini API key</span>
+      <input id="geminiKey" type="password" placeholder="AIza..." autocomplete="off">
+      <small>Get one free at aistudio.google.com/apikey</small>
+    </label>
+    <menu><button class="primary" value="ok">Save</button></menu>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="prompt.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
